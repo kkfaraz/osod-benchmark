@@ -1,0 +1,51 @@
+name: OSOD Benchmark CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-22.04
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python 3.10
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.10"
+        
+    - name: Install system dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libgl1-mesa-glx
+        
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install -e .
+        
+    - name: Lint with flake8
+      run: |
+        pip install flake8
+        # stop the build if there are Python syntax errors or undefined names
+        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+        # exit-zero treats all errors as warnings
+        flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+
+    - name: Verify Environment and Imports
+      run: |
+        python -c "import torch; import torchvision; print('PyTorch OK')"
+        python -c "from models.base_model import BaseOSODModel; print('Imports OK')"
+        
+    - name: Run Test Visualization Script (Dry Run)
+      run: |
+        python -m scripts.generate_figures
+        
+    - name: Run Report Generation Script
+      run: |
+        python -m scripts.generate_report

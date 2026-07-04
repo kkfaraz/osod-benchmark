@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  osod-benchmark:
+    build: .
+    image: osod-benchmark:latest
+    container_name: osod_benchmark_runner
+    volumes:
+      - .:/app
+      # Mount external datasets if needed
+      # - /path/to/local/coco:/app/data/coco
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: python -m scripts.evaluate --model "DETR" --dataset coco

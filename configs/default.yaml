@@ -1,0 +1,49 @@
+# Base Configuration for OSOD Benchmark
+
+experiment_name: "osod_baseline_evaluation"
+output_dir: "./outputs"
+checkpoint_dir: "./checkpoints"
+
+# System config
+device: "cuda"  # "cuda" or "cpu"
+seed: 42
+num_workers: 4
+
+# Evaluation config
+evaluation:
+  metrics:
+    - "mAP"
+    - "AR"
+    - "latency"
+    - "gpu_memory"
+    - "fps"
+  iou_thresholds: [0.5, 0.75, 0.5_0.95]
+  confidence_threshold: 0.3
+  open_vocabulary_recall: true
+  known_vs_novel_analysis: true
+
+# Dataset configurations
+datasets:
+  coco:
+    name: "coco2017"
+    root: "./data/coco"
+    split: "val2017"
+    annotation_file: "./data/coco/annotations/instances_val2017.json"
+    download: true
+  lvis:
+    name: "lvis_v1"
+    root: "./data/lvis"
+    split: "val"
+    annotation_file: "./data/lvis/annotations/lvis_v1_val.json"
+    download: false
+
+# Visualization config
+visualization:
+  save_plots: true
+  plot_formats: ["png", "pdf", "svg"]
+  generate_dashboard: true
+  plot_types:
+    - "bar_chart"
+    - "radar_chart"
+    - "pr_curve"
+    - "gpu_usage"

@@ -1,0 +1,52 @@
+# Model Definitions for OSOD Benchmark
+
+models:
+  mask_rcnn:
+    name: "Mask R-CNN"
+    type: "closed_set"
+    backbone: "resnet50_fpn"
+    source: "torchvision"
+    weights: "MaskRCNN_ResNet50_FPN_Weights.DEFAULT"
+    score_threshold: 0.5
+    device: "cuda"
+
+  detr:
+    name: "DETR"
+    type: "closed_set"
+    backbone: "resnet50"
+    source: "transformers"
+    model_id: "facebook/detr-resnet-50"
+    score_threshold: 0.7
+    device: "cuda"
+
+  grounding_dino:
+    name: "Grounding DINO"
+    type: "open_vocabulary"
+    source: "huggingface"
+    model_id: "IDEA-Research/grounding-dino-tiny"
+    box_threshold: 0.3
+    text_threshold: 0.25
+    device: "cuda"
+
+  sam:
+    name: "Segment Anything Model"
+    type: "foundation_segmentation"
+    source: "facebook"
+    model_type: "vit_h"
+    checkpoint_url: "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth"
+    device: "cuda"
+
+  yolo_world:
+    name: "YOLO-World"
+    type: "open_vocabulary"
+    source: "huggingface"
+    model_id: "tensorml/yolo-world-v2-l"
+    confidence_threshold: 0.1
+    device: "cuda"
+
+  blip2:
+    name: "BLIP-2"
+    type: "multimodal_reasoning"
+    source: "transformers"
+    model_id: "Salesforce/blip2-opt-2.7b"
+    device: "cuda"
