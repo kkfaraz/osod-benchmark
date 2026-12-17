@@ -47,7 +47,7 @@ Target OS: Ubuntu 22.04 | Target GPU: NVIDIA CUDA 11.8+
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/osod-benchmark.git
+git clone https://github.com/kkfaraz/osod-benchmark.git
 cd osod-benchmark
 
 # 2. Create the environment
@@ -68,7 +68,7 @@ To run this directly on Kaggle (P100 / T4 GPUs):
 2. Turn on **Internet** and **GPU** in the settings.
 3. Run the setup script:
    ```bash
-   !git clone https://github.com/your-username/osod-benchmark.git
+   !git clone https://github.com/kkfaraz/osod-benchmark.git
    %cd osod-benchmark
    !bash scripts/kaggle_setup.sh
    ```
